@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Firebase 測試</title>
+</head>
+<body>
+
+  <h1>Firebase 測試</h1>
+
+  <button id="loginBtn">Google 登入</button>
+  <button id="addBtn">寫入資料</button>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup } 
+    from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { getFirestore, collection, addDoc } 
+    from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCin6bZ5V3W_-Oc3i3uMbny_U-Mt-Cjld4",
+      authDomain: "bojapan26.firebaseapp.com",
+      projectId: "bojapan26",
+      storageBucket: "bojapan26.firebasestorage.app",
+      messagingSenderId: "834790641381",
+      appId: "1:834790641381:web:e7c9d84e035e4e10310e0c"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const provider = new GoogleAuthProvider();
+
+    document.getElementById("loginBtn").onclick = async () => {
+      await signInWithPopup(auth, provider);
+      alert("登入成功");
+    };
+
+    document.getElementById("addBtn").onclick = async () => {
+      await addDoc(collection(db, "test"), {
+        message: "朋友一起用",
+        time: new Date()
+      });
+      alert("資料已寫入 Firebase");
+    };
+  </script>
+
+</body>
+</html>
